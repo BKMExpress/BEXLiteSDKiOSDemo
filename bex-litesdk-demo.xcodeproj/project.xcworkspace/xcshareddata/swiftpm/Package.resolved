@@ -6,8 +6,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/BKMExpress/iOS-Lite-SDK.git",
       "state" : {
-        "branch" : "1.1.6",
-        "revision" : "4e9cc41399f4f1cfa0345e9d0628a677122b1eb1"
+        "branch" : "1.1.7",
+        "revision" : "0ea1c4531f92358c4be6d9e712b19cb8ccb24d31"
       }
     }
   ],
