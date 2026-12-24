@@ -1,7 +1,9 @@
-//
-//  LiteSDKOTP.swift
-//  bex-litesdk-demo
-//
+  //
+  //  LiteSDKOTP.swift
+  //  bkm-mobile-hub
+  //
+  //  Created by Erinç Olkan Dokumacıoğlu on 6.03.2026.
+  //
 
 import Foundation
 import SwiftUI
@@ -14,10 +16,10 @@ enum LiteSDKOTP {
     @State private var isLoading = false
     @State private var errorMessage: String?
     @State private var resendRemaining: Int
-    
+
     let onVerifyButtonTapped: (String) throws -> Void
     let onResendButtonTapped: () async throws -> BKMExpress.OTPInfo
-    
+
     init(
       otp: BKMExpress.OTPInfo,
       onVerifyButtonTapped: @escaping (String) throws -> Void,

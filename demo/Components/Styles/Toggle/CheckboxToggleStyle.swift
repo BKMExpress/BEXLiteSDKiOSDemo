@@ -1,6 +1,8 @@
 //
 //  CheckboxToggleStyle.swift
-//  bex-litesdk-demo
+//  bkm-mobile-hub
+//
+//  Created by Erinç Olkan Dokumacıoğlu on 9.04.2026.
 //
 
 import Foundation

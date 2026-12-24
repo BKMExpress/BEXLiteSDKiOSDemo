@@ -1,6 +1,8 @@
 //
 //  LiteSDKTds.swift
-//  bex-litesdk-demo
+//  bkm-mobile-hub
+//
+//  Created by Arda Gökalp Batmaz on 18.06.2026.
 //
 
 import BKMExpressLiteSDK

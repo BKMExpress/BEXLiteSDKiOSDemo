@@ -1,6 +1,8 @@
 //
 //  URLSession+Extensions.swift
-//  bex-litesdk-demo
+//  bkm-mobile-hub
+//
+//  Created by Erinç Olkan Dokumacıoğlu on 25.02.2026.
 //
 
 import Foundation

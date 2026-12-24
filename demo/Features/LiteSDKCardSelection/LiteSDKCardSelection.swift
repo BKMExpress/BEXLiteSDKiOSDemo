@@ -1,6 +1,8 @@
 //
 //  LiteSDKCardSelection.swift
-//  bex-litesdk-demo
+//  bkm-mobile-hub
+//
+//  Created by Erinç Olkan Dokumacıoğlu on 6.03.2026.
 //
 
 import BKMExpressLiteSDK
@@ -66,7 +68,8 @@ enum LiteSDKCardSelection {
     let failUrl: String
 
     let onCardAdditionTapped: () -> Void
-    let onBKMExpressLinkTapped: (BKMExpress.LinkOTP) -> Void
+    let onLinkOTPRequired: (BKMExpress.LinkOTP) -> Void
+    let onVerificationRequired: (BKMExpress.CheckWalletOTP) -> Void
     let onPaymentTDSRequired: (BKMExpress.TDSInfo) -> Void
     let onCheckRequired: (BKMExpress.PaymentToken) -> Void
     let onPaymentOTPRequired: (BKMExpress.PaymentOTP) -> Void
@@ -86,7 +89,8 @@ enum LiteSDKCardSelection {
       successUrl: String,
       failUrl: String,
       onCardAdditionTapped: @escaping () -> Void,
-      onBKMExpressLinkTapped: @escaping (BKMExpress.LinkOTP) -> Void,
+      onLinkOTPRequired: @escaping (BKMExpress.LinkOTP) -> Void,
+      onVerificationRequired: @escaping (BKMExpress.CheckWalletOTP) -> Void,
       onPaymentTDSRequired: @escaping (BKMExpress.TDSInfo) -> Void,
       onCheckRequired: @escaping (BKMExpress.PaymentToken) -> Void,
       onPaymentOTPRequired: @escaping (BKMExpress.PaymentOTP) -> Void,
@@ -95,11 +99,6 @@ enum LiteSDKCardSelection {
     ) {
       self.api = api
       self.number = number
-      self.onCardAdditionTapped = onCardAdditionTapped
-      self.onBKMExpressLinkTapped = onBKMExpressLinkTapped
-      self.onPaymentTDSRequired = onPaymentTDSRequired
-      self.onCheckRequired = onCheckRequired
-      self.onPaymentOTPRequired = onPaymentOTPRequired
       self.amount = amount
       self.currencySymbol = currencySymbol
       self.security = security
@@ -109,6 +108,12 @@ enum LiteSDKCardSelection {
       self.installmentCount = installmentCount
       self.successUrl = successUrl
       self.failUrl = failUrl
+      self.onCardAdditionTapped = onCardAdditionTapped
+      self.onLinkOTPRequired = onLinkOTPRequired
+      self.onVerificationRequired = onVerificationRequired
+      self.onPaymentTDSRequired = onPaymentTDSRequired
+      self.onCheckRequired = onCheckRequired
+      self.onPaymentOTPRequired = onPaymentOTPRequired
       self.onPartialRegisterRequired = onPartialRegisterRequired
       self.onBack = onBack
     }
@@ -140,12 +145,16 @@ enum LiteSDKCardSelection {
           if canLinkBex {
             Button {
               Task {
-                let response = try await api.linkAccount()
-                switch response {
-                  case .recheck:
-                    await checkBKMExpress()
-                  case let .verificationRequired(otp):
-                    onBKMExpressLinkTapped(otp)
+                do {
+                  let response = try await api.linkAccount()
+                  switch response {
+                    case .recheck:
+                      await checkBKMExpress()
+                    case let .verificationRequired(otp):
+                      onLinkOTPRequired(otp)
+                  }
+                } catch {
+                  alert = .init(message: "BKM Express hatası: \(error.localizedDescription)")
                 }
               }
             } label: {
@@ -304,6 +313,11 @@ enum LiteSDKCardSelection {
             canLinkBex = false
             showsAddCard = false
             onPartialRegisterRequired()
+
+          case let .verificationRequired(otp):
+            canLinkBex = false
+            showsAddCard = false
+            onVerificationRequired(otp)
         }
       } catch {
         alert = .init(message: "BKM Express hatası: \(error.localizedDescription)")

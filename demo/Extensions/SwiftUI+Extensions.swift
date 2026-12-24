@@ -1,6 +1,8 @@
 //
 //  SwiftUI+Extensions.swift
-//  bex-litesdk-demo
+//  bkm-mobile-hub
+//
+//  Created by Erinç Olkan Dokumacıoğlu on 5.03.2026.
 //
 
 import Foundation

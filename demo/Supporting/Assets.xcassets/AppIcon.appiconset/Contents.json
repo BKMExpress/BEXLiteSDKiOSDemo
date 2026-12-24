@@ -1,7 +1,6 @@
 {
   "images" : [
     {
-      "filename" : "lite_sdk_icon.png",
       "idiom" : "universal",
       "platform" : "ios",
       "size" : "1024x1024"

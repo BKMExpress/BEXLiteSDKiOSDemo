@@ -2,6 +2,8 @@
 //  LiteSDKPartialRegister.swift
 //  bkm-mobile
 //
+//  Created by abatmaz on 11.06.2026.
+//
 
 import BKMExpressLiteSDK
 import SwiftUI

@@ -1,6 +1,8 @@
 //
 //  LiteSDKCardAddition.swift
-//  bex-litesdk-demo
+//  bkm-mobile-hub
+//
+//  Created by Erinç Olkan Dokumacıoğlu on 6.03.2026.
 //
 
 import BKMExpressLiteSDK
@@ -58,6 +60,7 @@ enum LiteSDKCardAddition {
     @State var name: String = ""
     @State var alert: AlertState?
     @State var number: BKMExpress.CardNumber?
+    @State var isCardNumberComplete = false
     @State var agreements: [AgreementState]
     @State var presentedAgreement: PresentedAgreement?
     
@@ -85,14 +88,15 @@ enum LiteSDKCardAddition {
           BKMExpressCardNumberView(
             font: .boldSystemFont(ofSize: 25),
             placeholder: "Kart numarasi",
-            number: $number
+            number: $number,
+            isComplete: $isCardNumberComplete
           )
           .padding()
           .font(.body)
           .focused($focus, equals: .number)
           .overlay {
             Capsule(style: .circular)
-              .stroke()
+              .stroke(isCardNumberComplete ? Color.green : Color.primary)
           }
           
           TextField("Kart ismi", text: $name)
@@ -131,6 +135,7 @@ enum LiteSDKCardAddition {
           Button("Kart Ekle") {
             Task {
               guard
+                isCardNumberComplete,
                 let number,
                 let month,
                 let year,
@@ -189,7 +194,7 @@ enum LiteSDKCardAddition {
     }
     
     var buttonDisabled: Bool {
-      number == nil
+      !isCardNumberComplete
       || month == nil
       || year == nil
       || !agreements.filter(\.agreement.mandatory).allSatisfy(\.approved)

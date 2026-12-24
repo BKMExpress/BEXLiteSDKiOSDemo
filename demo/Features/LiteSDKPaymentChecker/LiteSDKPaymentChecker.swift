@@ -1,6 +1,8 @@
 //
 //  LiteSDKPaymentChecker.swift
-//  bex-litesdk-demo
+//  bkm-mobile-hub
+//
+//  Created by Erinç Olkan Dokumacıoğlu on 6.04.2026.
 //
 
 import BKMExpressLiteSDK
